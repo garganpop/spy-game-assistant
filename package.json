@@ -1,0 +1,33 @@
+{
+  "name": "board-game-assistant",
+  "version": "1.0.0",
+  "description": "桌游助手 - H5网页版辅助程序",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "build": "echo 'No build process needed for static site'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "board-game",
+    "assistant",
+    "h5",
+    "web-app",
+    "game-tools"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/board-game-assistant.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yourusername/board-game-assistant/issues"
+  },
+  "homepage": "https://github.com/yourusername/board-game-assistant#readme"
+}

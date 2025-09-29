@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="桌游辅助程序 - H5网页版">
+    <title>桌游助手</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+</head>
+<body>
+    <div id="app">
+        <!-- 头部导航 -->
+        <header class="header">
+            <div class="container">
+                <h1 class="logo">桌游助手</h1>
+                <nav class="nav">
+                    <button class="nav-btn" data-page="home">首页</button>
+                    <button class="nav-btn" data-page="games">游戏</button>
+                    <button class="nav-btn" data-page="tools">工具</button>
+                    <button class="nav-btn" data-page="settings">设置</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main">
+            <div class="container">
+                <!-- 首页内容 -->
+                <section id="home-page" class="page active">
+                    <div class="welcome">
+                        <h2>欢迎使用桌游助手</h2>
+                        <p>这是一个专为线下桌游设计的辅助程序，提供各种实用工具和功能。</p>
+                    </div>
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <h3>游戏管理</h3>
+                            <p>管理和记录游戏进度</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>计时器</h3>
+                            <p>游戏时间控制和提醒</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>计分板</h3>
+                            <p>实时记录和显示分数</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>随机工具</h3>
+                            <p>骰子、抽卡等随机功能</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 游戏页面 -->
+                <section id="games-page" class="page">
+                    <h2>《谍报风云》辅助工具</h2>
+                    <div class="game-tools">
+                        <!-- 词库生成区域 -->
+                        <div class="tool-section">
+                            <h3>词库生成</h3>
+                            <div class="word-generator">
+                                <button id="generate-words" class="action-btn">生成词库</button>
+                                <button id="reset-words" class="action-btn secondary">重新生成</button>
+                                <div class="word-display" id="word-display">
+                                    <div class="word-item">1. <span class="word-text">点击生成词库</span></div>
+                                    <div class="word-item">2. <span class="word-text">点击生成词库</span></div>
+                                    <div class="word-item">3. <span class="word-text">点击生成词库</span></div>
+                                    <div class="word-item">4. <span class="word-text">点击生成词库</span></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 密码生成区域 -->
+                        <div class="tool-section">
+                            <h3>密码生成</h3>
+                            <div class="password-generator">
+                                <button id="generate-password" class="action-btn">生成密码</button>
+                                <button id="toggle-password" class="action-btn secondary">隐藏/显示</button>
+                                <div class="password-display" id="password-display">
+                                    <span class="password-text">点击生成密码</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 对手提示词记录区域 -->
+                        <div class="tool-section">
+                            <h3>对手提示词记录</h3>
+                            <div class="hint-recorder">
+                                <div class="hint-input">
+                                    <input type="text" id="hint-1" placeholder="提示词 1" maxlength="20">
+                                    <input type="text" id="hint-2" placeholder="提示词 2" maxlength="20">
+                                    <input type="text" id="hint-3" placeholder="提示词 3" maxlength="20">
+                                    <button id="add-hint" class="action-btn">添加记录</button>
+                                </div>
+                                <div class="hint-history" id="hint-history">
+                                    <div class="hint-header">
+                                        <span>轮次</span>
+                                        <span>提示词1</span>
+                                        <span>提示词2</span>
+                                        <span>提示词3</span>
+                                        <span>操作</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 对手提示-数字对应表 -->
+                        <div class="tool-section">
+                            <h3>对手提示-数字对应表</h3>
+                            <div class="hint-table">
+                                <div class="table-controls">
+                                    <button id="add-round" class="action-btn">添加轮次</button>
+                                    <button id="clear-table" class="action-btn secondary">清空表格</button>
+                                </div>
+                                <div class="table-container">
+                                    <table id="hint-correlation-table">
+                                        <thead>
+                                            <tr>
+                                                <th>轮次</th>
+                                                <th>数字1</th>
+                                                <th>数字2</th>
+                                                <th>数字3</th>
+                                                <th>数字4</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="table-body">
+                                            <!-- 动态生成表格行 -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 工具页面 -->
+                <section id="tools-page" class="page">
+                    <h2>实用工具</h2>
+                    <div class="tools-grid">
+                        <div class="tool-card">
+                            <h3>计时器</h3>
+                            <button class="tool-btn" data-tool="timer">启动计时器</button>
+                        </div>
+                        <div class="tool-card">
+                            <h3>骰子</h3>
+                            <button class="tool-btn" data-tool="dice">投掷骰子</button>
+                        </div>
+                        <div class="tool-card">
+                            <h3>计分板</h3>
+                            <button class="tool-btn" data-tool="scoreboard">打开计分板</button>
+                        </div>
+                        <div class="tool-card">
+                            <h3>抽卡器</h3>
+                            <button class="tool-btn" data-tool="card-drawer">抽卡工具</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 设置页面 -->
+                <section id="settings-page" class="page">
+                    <h2>设置</h2>
+                    <div class="settings-form">
+                        <div class="setting-item">
+                            <label for="theme">主题</label>
+                            <select id="theme">
+                                <option value="light">浅色主题</option>
+                                <option value="dark">深色主题</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="language">语言</label>
+                            <select id="language">
+                                <option value="zh-CN">简体中文</option>
+                                <option value="en">English</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label for="sound">音效</label>
+                            <input type="checkbox" id="sound" checked>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- 底部信息 -->
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2024 桌游助手. 专为线下桌游设计.</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 工具模态框 -->
+    <div id="tool-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="tool-content"></div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
